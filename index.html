@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Praveen Kumar Bommu | Portfolio</title>
+  <meta name="description" content="Portfolio of Praveen Kumar Bommu - Senior Lead Software Engineer (.NET Full Stack)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7fbff;
+      --text: #0f172a;
+      --muted: #475569;
+      --card: #ffffff;
+      --primary: #0ea5e9;
+      --gradient: linear-gradient(135deg, #e0f2ff 0%, #b3e5ff 35%, #7dd3fc 70%, #38bdf8 100%);
+      --ring: rgba(14,165,233,0.35);
+    }
+    :root.dark {
+      --bg: #0b1220;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --card: #0f172a;
+      --primary: #38bdf8;
+      --gradient: linear-gradient(135deg, #0b1220 0%, #0f172a 35%, #0b2a3b 70%, #07324a 100%);
+      --ring: rgba(56,189,248,0.35);
+    }
+    * { box-sizing: border-box }
+    html, body { height: 100% }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    header.site { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(10px); background: color-mix(in srgb, var(--bg) 70%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent); }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:700; }
+    .logo { width:36px; height:36px; border-radius:10px; background: var(--gradient); box-shadow: 0 8px 24px var(--ring); display:grid; place-items:center; color:#0b1220; font-weight:800 }
+    .nav a { color: var(--muted); text-decoration: none; font-weight:600; padding:8px 10px; border-radius:8px }
+    .nav a:hover { color: var(--text); background: color-mix(in srgb, var(--ring) 15%, transparent) }
+    .toggle { border:1px solid color-mix(in srgb, var(--text) 15%, transparent); background: var(--card); color: var(--text); padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:600 }
+    .toggle:hover { box-shadow: 0 0 0 4px var(--ring) }
+    .hero { position: relative; overflow:hidden; border-radius: 20px; padding: 56px 28px; background: var(--gradient); color:#052231; margin-top: 18px; box-shadow: 0 25px 60px rgba(7,114,150,0.2) }
+    .hero .chip { display:inline-block; background: rgba(255,255,255,0.65); color:#052231; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid rgba(255,255,255,0.8) }
+    .hero h1 { margin:16px 0 8px; font-size: clamp(28px, 5vw, 44px); line-height:1.1 }
+    .hero p { max-width: 820px; font-size: clamp(14px, 2vw, 18px); }
+    .cta { display:flex; gap:12px; margin-top: 18px; flex-wrap:wrap }
+    .btn { border:none; border-radius:12px; padding:12px 16px; font-weight:700; cursor:pointer }
+    .btn.primary { background:#0ea5e9; color:white; box-shadow: 0 10px 24px rgba(14,165,233,0.35) }
+    .btn.ghost { background: rgba(255,255,255,0.7); color:#052231; border:1px solid rgba(255,255,255,0.75) }
+    section { margin: 40px 0 }
+    .grid { display:grid; gap:16px }
+    @media (min-width: 800px){ .grid.cols-3 { grid-template-columns: repeat(3, 1fr) } .grid.cols-2 { grid-template-columns: repeat(2, 1fr) } }
+    .card { background: var(--card); border:1px solid color-mix(in srgb, var(--text) 10%, transparent); border-radius: 16px; padding:18px; box-shadow: 0 6px 22px rgba(2,6,23,0.05) }
+    .card h3 { margin:0 0 8px; font-size: 18px }
+    .muted { color: var(--muted) }
+    .badge { display:inline-block; background: color-mix(in srgb, var(--ring) 25%, transparent); border:1px solid color-mix(in srgb, var(--text) 10%, transparent); padding:6px 10px; border-radius:999px; margin:4px 6px 0 0; font-weight:600 }
+    .list { list-style:none; padding:0; margin: 8px 0 0 }
+    .list li { display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed color-mix(in srgb, var(--text) 10%, transparent) }
+    .list li:last-child { border-bottom:none }
+    footer { margin: 56px 0 24px; text-align:center; color: var(--muted) }
+    a.link { color: var(--primary); text-decoration:none }
+  </style>
+  <script>
+    const applyTheme = (mode) => {
+      const root = document.documentElement;
+      if(mode === 'dark'){ root.classList.add('dark'); localStorage.setItem('theme','dark'); }
+      else { root.classList.remove('dark'); localStorage.setItem('theme','light'); }
+    }
+    const initTheme = () => {
+      const saved = localStorage.getItem('theme');
+      if(saved) applyTheme(saved); else if(window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme('dark');
+    }
+    document.addEventListener('DOMContentLoaded', () => { initTheme(); const t=document.getElementById('themeToggle'); if(t){ t.addEventListener('click',()=>{ const dark = document.documentElement.classList.toggle('dark'); localStorage.setItem('theme', dark ? 'dark' : 'light'); }); }});
+  </script>
+</head>
+<body>
+  <header class="site">
+    <div class="container nav">
+      <div class="brand"><div class="logo">PB</div> <div>Praveen Kumar Bommu</div></div>
+      <nav style="display:flex; gap:6px;">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#certs">Certifications</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="toggle" aria-label="Toggle theme">Dark/Light</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="hero">
+      <span class="chip">Senior Lead Software Engineer • .NET Full Stack</span>
+      <h1>Building scalable, modern apps with .NET, Angular/React, and Azure</h1>
+      <p>7+ years designing and delivering enterprise-grade applications. Expertise across .NET Core, Web APIs, microservices, SQL Server, Azure, CI/CD, and modern front-end frameworks. Passionate about performance, security, and elegant UX.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn ghost" href="#contact">Contact Me</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <div class="card">
+        <p class="muted">Highly skilled .NET Full Stack Developer with deep experience in designing, developing, and integrating high-performance web applications. Strong command of front-end and back-end technologies, Agile/Scrum, and cloud-based delivery on Azure.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="grid cols-3">
+        <div class="card"><h3>Frontend</h3><p class="muted">Angular, React, Vue, Ionic, AngularJS, NGRX Basics, HTML5, CSS/SCSS, Bootstrap, jQuery</p></div>
+        <div class="card"><h3>Backend & APIs</h3><p class="muted">.NET Core 6/8, Web API, Node.js, Entity Framework Core, REST, Swagger</p></div>
+        <div class="card"><h3>Databases</h3><p class="muted">SQL Server, MySQL, Oracle PL/SQL, MongoDB</p></div>
+        <div class="card"><h3>Cloud & DevOps</h3><p class="muted">Azure Functions, App Services, Storage, CI/CD (GitHub Actions, Jenkins, Azure DevOps)</p></div>
+        <div class="card"><h3>Practices</h3><p class="muted">Agile/Scrum, Code Reviews, Mentoring, Security Best Practices</p></div>
+        <div class="card"><h3>Tools</h3><p class="muted">GitHub, Bitbucket, Jenkins, JIRA, Confluence, Figma, VS/VS Code</p></div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Senior Lead Software Engineer • Proarch</h3>
+          <p class="muted">Hyderabad • Jun 2022 – Present</p>
+          <ul class="list">
+            <li>Engineered scalable .NET Core Web APIs for utility management and billing.</li>
+            <li>Optimized EF Core performance and Oracle PL/SQL for faster transactions.</li>
+            <li>Automated CI/CD with Jenkins and Azure DevOps.</li>
+            <li>Led code reviews and source control via Bitbucket.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Software Engineer • Virtusa</h3>
+          <p class="muted">Hyderabad • Aug 2019 – Jun 2022</p>
+          <ul class="list">
+            <li>Architected .NET Core microservices and integrated EF Core with stored procedures.</li>
+            <li>Built responsive UIs in Angular and delivered on Azure Services.</li>
+            <li>Implemented CI/CD using Jenkins, Azure DevOps, and GitHub Actions.</li>
+            <li>Mentored developers and drove Agile/Scrum practices.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Software Engineer • Oakridge IT Solutions</h3>
+          <p class="muted">Hyderabad • Jun 2018 – Jul 2019</p>
+          <ul class="list">
+            <li>Developed ERP/CRM apps and Angular front-ends.</li>
+            <li>Built secure .NET Core/.NET Framework APIs with JWT and RBAC.</li>
+            <li>Optimized MongoDB/MySQL for performance; improved reliability and DX.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="certs">
+      <h2>Certifications</h2>
+      <div class="card">
+        <span class="badge">Microsoft Certified: Azure Administrator Associate (AZ-104)</span>
+        <span class="badge">Microsoft Certified: Azure Developer Associate (AZ-204)</span>
+        <span class="badge">Microsoft Certified: Azure Solutions Architect Expert (AZ-305)</span>
+        <span class="badge">Microsoft Certified: DevOps Engineer Expert (AZ-400)</span>
+        <span class="badge">UiPath RPA Foundation (L1–L3)</span>
+        <span class="badge">KnowBe4: Security & Privacy</span>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>PTS – Project Tracking System</h3>
+          <p class="muted">Angular • .NET Core • Microservices • SQL Server • Jenkins</p>
+          <ul class="list">
+            <li>Jira-like system for projects, portfolios, and milestones at Citigroup.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>ICG Analytics</h3>
+          <p class="muted">Angular/AngularJS • .NET Core • Kafka • Microservices</p>
+          <ul class="list">
+            <li>Analytics solutions for risk and operations in capital markets.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>SolCharge</h3>
+          <p class="muted">.NET Core APIs • Azure Functions • Azure SQL • Angular</p>
+          <ul class="list">
+            <li>Real-time WiFi-based tracking with 98% location accuracy for distancing.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Meridian Cooperative</h3>
+          <p class="muted">Angular • .NET Core • Oracle PL/SQL • Jenkins</p>
+          <ul class="list">
+            <li>Utility software improvements for efficiency and cost savings.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>EMS – Employee Management System</h3>
+          <p class="muted">.NET Core • Angular • SQL Server • Azure DevOps</p>
+          <ul class="list">
+            <li>Timesheets, Jira IDs, and attendance management for employees.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>AI in Healthcare</h3>
+          <p class="muted">Angular • Node.js • Azure Cognitive Services</p>
+          <ul class="list">
+            <li>AI-driven insights using Vision, Speech, and Language services.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="card">
+        <ul class="list">
+          <li>B.Tech in Computer Science Engineering • VSM College of Engineering • 2018</li>
+          <li>Diploma in Computer Maintenance Engineering • Dr. BRA GMR Polytechnic • 2014</li>
+          <li>Secondary School Certificate • S.R.G Mpl High School • 2011</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card">
+        <p class="muted">Hyderabad,
